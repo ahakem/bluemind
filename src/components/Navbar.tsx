@@ -20,7 +20,7 @@ import { useSiteFeatures } from "@/contexts/SiteSettingsContext";
 const ALL_NAV_ITEMS = [
   { name: "Home",       href: "/",           feature: null },
   { name: "About",      href: "/about",      feature: null },
-  { name: "Membership", href: "/membership", feature: null },
+  { name: "Membership & Pricing", href: "/membership", feature: null },
   { name: "Gallery",    href: "/gallery",    feature: null },
   { name: "Blog",       href: "/blog",       feature: null },
   { name: "Community",  href: "/community",  feature: null },
@@ -149,13 +149,16 @@ const Navbar = () => {
                   component={Link}
                   href={item.href}
                   sx={{
-                    my: 2, mx: 0.25, px: 1,
+                    my: 2,
+                    // Tighter at md so all links fit on one row; full spacing from lg up.
+                    mx: { md: 0.15, lg: 0.25 },
+                    px: { md: 0.5, lg: 1 },
                     display: "block",
                     whiteSpace: 'nowrap',
                     color: active ? "primary.main" : "text.primary",
                     textTransform: "none",
                     fontWeight: active ? 600 : 500,
-                    fontSize: '0.85rem',
+                    fontSize: { md: '0.8rem', lg: '0.85rem' },
                     borderBottom: active ? '2px solid' : 'none',
                     borderColor: 'primary.main',
                     borderRadius: 0,

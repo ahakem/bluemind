@@ -12,13 +12,19 @@ import EmailIcon from "@mui/icons-material/Email";
 import PoolIcon from "@mui/icons-material/Pool";
 import Link from "next/link";
 
-const Membership = () => {
+interface MembershipProps {
+  /** Render the closing call-to-action block. Hidden when another section
+   *  on the page already provides the primary CTA (e.g. /membership, /pricing). */
+  showCTA?: boolean;
+}
+
+const Membership = ({ showCTA = true }: MembershipProps) => {
   return (
-    <Box 
+    <Box
       component="section"
-      id="membership" 
+      id="how-to-join"
       role="region"
-      aria-labelledby="membership-heading"
+      aria-labelledby="how-to-join-heading"
       sx={{ 
         py: 10, 
         backgroundColor: "#f5f9ff",
@@ -39,14 +45,14 @@ const Membership = () => {
             Join Our Club
           </Typography>
           <Typography
-            id="membership-heading"
+            id="how-to-join-heading"
             variant="h2"
-            component="h1"
+            component="h2"
             fontFamily="var(--font-poppins), Helvetica Neue, sans-serif"
             fontWeight={700}
             mb={1}
           >
-            Become a Member
+            How to Join
           </Typography>
           <Box sx={{ width: 80, height: 3, bgcolor: "accent.main", mx: "auto", mt: 2, mb: 3 }} />
           <Typography 
@@ -70,7 +76,7 @@ const Membership = () => {
               fontStyle: "italic"
             }}
           >
-            Blue Mind Freediving is a non-profit association. 100% of membership contributions go towards pool lane rental, safety equipment, insurance, and community events.
+            Blue Mind Freediving is a non-profit association. 100% of membership contributions go towards pool lane rental, safety equipment, and community events.
           </Typography>
         </Box>
 
@@ -350,41 +356,43 @@ const Membership = () => {
         </Box>
 
         {/* CTA */}
-        <Box 
-          sx={{ 
-            bgcolor: "primary.main", 
-            p: 4, 
-            borderRadius: 4,
-            boxShadow: 3, 
-            textAlign: "center",
-            mt: 8,
-            maxWidth: "800px",
-            mx: "auto"
-          }}
-        >
-          <Typography variant="h4" component="h3" color="white" fontWeight={600} mb={2}>
-            Ready to Begin Your Freediving Journey?
-          </Typography>
-          <Typography variant="body1" color="white" mb={3} sx={{ opacity: 0.9 }}>
-            Join our Amsterdam community and discover the transformative power of freediving.
-          </Typography>
-          <Button
-            variant="contained"
-            color="secondary"
-            size="large"
-            component={Link}
-            href="https://app.bluemindfreediving.nl/register"
-            sx={{ 
-              borderRadius: "50px",
-              px: 5,
-              py: 1.5,
-              fontWeight: 600,
-              textTransform: "none"
+        {showCTA && (
+          <Box
+            sx={{
+              bgcolor: "primary.main",
+              p: 4,
+              borderRadius: 4,
+              boxShadow: 3,
+              textAlign: "center",
+              mt: 8,
+              maxWidth: "800px",
+              mx: "auto"
             }}
           >
-            Get Started Today
-          </Button>
-        </Box>
+            <Typography variant="h4" component="h3" color="white" fontWeight={600} mb={2}>
+              Ready to Begin Your Freediving Journey?
+            </Typography>
+            <Typography variant="body1" color="white" mb={3} sx={{ opacity: 0.9 }}>
+              Join our Amsterdam community and discover the transformative power of freediving.
+            </Typography>
+            <Button
+              variant="contained"
+              color="secondary"
+              size="large"
+              component={Link}
+              href="https://app.bluemindfreediving.nl/register"
+              sx={{
+                borderRadius: "50px",
+                px: 5,
+                py: 1.5,
+                fontWeight: 600,
+                textTransform: "none"
+              }}
+            >
+              Get Started Today
+            </Button>
+          </Box>
+        )}
       </Container>
     </Box>
   );

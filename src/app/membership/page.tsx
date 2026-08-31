@@ -1,14 +1,19 @@
 import { BASE_URL } from '@/lib/siteConfig';
 import type { Metadata } from 'next';
+import Pricing from '@/sections/Pricing';
 import Membership from '@/sections/Membership';
+import PricingCta from '@/sections/PricingCta';
+import { pricingMessages } from '@/data/pricing';
+
+const page = pricingMessages.membershipPage;
 
 export const metadata: Metadata = {
-  title: 'Membership | Blue Mind Freediving Amsterdam',
-  description: 'Join Blue Mind Freediving Amsterdam! Learn about membership benefits, registration process, and how to start your freediving journey with our community.',
-  keywords: ['freediving membership Amsterdam', 'join freediving club', 'Blue Mind registration', 'freediving Netherlands membership', 'freediving course Amsterdam'],
+  title: page.meta.title,
+  description: page.meta.description,
+  keywords: [...page.meta.keywords],
   openGraph: {
-    title: 'Membership | Blue Mind Freediving Amsterdam',
-    description: 'Join Blue Mind Freediving! Learn about membership benefits and registration.',
+    title: `${page.title} | Blue Mind Freediving Amsterdam`,
+    description: page.meta.description,
     url: `${BASE_URL}/membership`,
     type: 'website',
     images: [
@@ -20,8 +25,24 @@ export const metadata: Metadata = {
       },
     ],
   },
+  alternates: {
+    canonical: `${BASE_URL}/membership`,
+  },
 };
 
 export default function MembershipPage() {
-  return <Membership />;
+  return (
+    <>
+      <Pricing
+        sectionId="membership"
+        headingId="membership-heading"
+        eyebrow={page.eyebrow}
+        heading={page.title}
+        intro={page.intro}
+        showCTA={false}
+      />
+      <Membership showCTA={false} />
+      <PricingCta />
+    </>
+  );
 }

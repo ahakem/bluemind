@@ -43,6 +43,8 @@ const Footer = () => {
           </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap", justifyContent: "center" }}>
+            <Link href="/pricing" style={linkStyle}>Pricing</Link>
+            |
             <Link href="/documents/privacy-policy" style={linkStyle}>Privacy Policy</Link>
             |
             <Link href="/documents/terms-of-service" style={linkStyle}>Terms of Service</Link>
