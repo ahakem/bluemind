@@ -22,13 +22,13 @@ Choose one of these verification methods:
 3. Open `/Users/ahakim/work/bluemind/src/app/layout.tsx`
 4. Find line 83: `google: 'your-google-verification-code',`
 5. Replace with: `google: 'YOUR_CODE_HERE',`
-6. Build and deploy: `npm run build && firebase deploy --only hosting`
+6. Commit and `git push origin main` — Firebase App Hosting builds and rolls out automatically
 7. Go back to Search Console and click **Verify**
 
 ### Option B: HTML File Upload
 1. Download the verification file from Google
 2. Upload it to `/Users/ahakim/work/bluemind/public/`
-3. Deploy: `firebase deploy --only hosting`
+3. Commit and `git push origin main` — Firebase App Hosting builds and rolls out automatically
 4. Click **Verify** in Search Console
 
 ## Step 4: Submit Your Sitemap

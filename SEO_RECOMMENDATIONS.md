@@ -135,7 +135,7 @@ While not direct ranking factors, they help:
 ## Technical SEO - Already Done ✅
 - [x] SSL Certificate
 - [x] Clean URLs (no ?id= parameters)
-- [x] Fast server response (Firebase Hosting)
+- [x] Fast server response (Firebase App Hosting)
 - [x] Sitemap.xml
 - [x] Robots.txt
 - [x] Structured data

@@ -90,10 +90,14 @@ The Navbar uses `next/link` for client-side navigation while maintaining the exa
 npm run build
 ```
 
-For static export (GitHub Pages):
-```bash
-npm run export
-```
+## Deployment
+
+This app is deployed on **Firebase App Hosting** (server-side Next.js on Node 22), configured in
+`apphosting.yaml`. The backend `bluemind` (region `europe-west4`) is connected to this GitHub repo
+and **rolls out automatically on push to `main`** — there is no manual deploy command.
+
+Static export is not supported by this app: it uses middleware, a Next.js API route, and
+`force-dynamic` pages.
 
 ## Image Setup
 

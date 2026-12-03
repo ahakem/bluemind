@@ -1,61 +1,53 @@
 # Blog Deployment Guide
 
-## Understanding Static Site Deployment
+## How This Site Deploys
 
-Since this site uses **Firebase Hosting** (static files), new blog posts require a rebuild to appear on the live site. This is a fundamental limitation of static hosting but provides excellent performance and SEO.
+This site runs on **Firebase App Hosting** — a server-side Next.js app (Node 22 on Cloud Run),
+configured in `apphosting.yaml`. It is **not** a static export.
 
-### Why This Happens
-- Firebase Hosting only serves static HTML files (the `out` directory)
-- Blog posts are pre-rendered at build time for optimal SEO
-- New posts don't have HTML files until the site is rebuilt
-- This trade-off gives you lightning-fast load times and perfect SEO scores
+- The App Hosting backend is `bluemind`, in region `europe-west4`.
+- It is connected to the GitHub repo and **rolls out automatically on push to `main`**.
+- There is no `firebase deploy --only hosting` step, no `out/` directory, and no deploy workflow
+  in `.github/`. Those belonged to the old static-export setup and have been removed.
 
-## Options to Deploy New Posts
+> The only `firebase deploy` commands still valid in this repo are the rules deploys:
+> `firebase deploy --only firestore:rules` and `firebase deploy --only storage:rules`.
 
-### Option 1: Push to GitHub (Automatic)
-Simplest approach - just commit and push:
+## Deploying New Posts
+
 ```bash
 git add .
 git commit -m "Add new blog post"
 git push origin main
 ```
-GitHub Actions will automatically build and deploy.
 
-### Option 2: Manual GitHub Actions Trigger
-Go to your repository on GitHub:
-1. Click "Actions" tab
-2. Select "Deploy to Firebase Hosting" workflow
-3. Click "Run workflow" button
-4. Add reason: "New blog post published"
-5. Click "Run workflow"
+App Hosting builds and rolls out automatically. Watch progress in the Firebase console under
+**App Hosting → bluemind → Rollouts**.
 
-The site will rebuild with all new posts in ~2-3 minutes.
+### Does publishing a post require a deploy?
 
-### Option 3: Local Build and Deploy
-Build and deploy from your local machine:
-```bash
-npm run build
-firebase deploy --only hosting
+Partly — and this is worth verifying against the current build output:
+
+- `src/app/blog/[slug]/page.tsx` uses `generateStaticParams()`. Known slugs are prerendered at
+  build time; a slug that did not exist at build time is rendered on demand at request time
+  (`dynamicParams` defaults to `true`). So an **individual new post is reachable by URL** without
+  a rebuild.
+- `src/app/blog/page.tsx` (the index listing) declares no `revalidate` or `dynamic`, so it is
+  prerendered at build time. That means **the index may not list a newly published post until the
+  next rollout.**
+
+If you want new posts to appear on the index without pushing a commit, add a revalidation window
+to `src/app/blog/page.tsx`:
+
+```ts
+export const revalidate = 300; // re-render the index at most every 5 minutes
 ```
-
-### Option 4: Automated Webhook (Advanced)
-You can trigger deployments via API using GitHub's repository_dispatch event:
-
-```bash
-curl -X POST \
-  -H "Accept: application/vnd.github+json" \
-  -H "Authorization: Bearer YOUR_GITHUB_TOKEN" \
-  https://api.github.com/repos/YOUR_USERNAME/YOUR_REPO/dispatches \
-  -d '{"event_type":"new-blog-post"}'
-```
-
-This could be integrated into the admin panel for one-click deployment after publishing.
 
 ## SEO Considerations
 
 ✅ **KEEPING Server-Side Rendering**
 - All blog content is in the initial HTML
-- Search engines can crawl and index immediately  
+- Search engines can crawl and index immediately
 - Perfect for SEO and social media previews
 - Blog posts have full OpenGraph and Twitter Card metadata
 
@@ -69,15 +61,6 @@ This could be integrated into the admin panel for one-click deployment after pub
 1. **Draft posts** in the admin panel (status: draft)
 2. **Review and edit** until ready
 3. **Publish** the post (status: published)
-4. **Trigger deployment** using Option 1 or 2 above
-5. **Wait 2-3 minutes** for build to complete
-6. **Verify** post is live
-
-## Alternative: Hybrid Approach
-
-If frequent updates are critical, consider:
-- **Vercel** or **Netlify** (support ISR - Incremental Static Regeneration)
-- **Firebase Cloud Functions** with Next.js server mode
-- **Google Cloud Run** for fully dynamic SSR
-
-These platforms rebuild individual pages automatically, but have higher costs.
+4. **Push to `main`** to trigger an App Hosting rollout
+5. **Wait for the rollout** to go green in the Firebase console
+6. **Verify** the post is live
